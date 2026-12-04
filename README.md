@@ -46,12 +46,7 @@ DAEWOO Steel Co. Ltd, a small-scale steel plant in Gwangyang, South Korea, pays 
 3. Start Jupyter: `jupyter notebook`, open `notebook/2802428173_analysis.ipynb`, then *Kernel → Restart & Run All*.
 
 **In Google Colab**
-1. Create a new notebook and run:
-   ```
-   !git clone https://github.com/kendry67-69/uas-2802428173-steel-energy.git
-   %cd uas-2802428173-steel-energy/notebook
-   ```
-2. Open `notebook/2802428173_analysis.ipynb` from the cloned folder and choose *Runtime → Run all*.
+Open https://colab.research.google.com/github/kendry67-69/uas-2802428173-steel-energy/blob/main/notebook/2802428173_analysis.ipynb and choose *Runtime → Run all*. The first cell copies the repository into Colab automatically.
 
 All paths are relative (`../data/raw/...`), and the random seed is fixed (`RANDOM_STATE = 42`), so the results are reproducible.
 
