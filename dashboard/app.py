@@ -180,7 +180,7 @@ with tab_pred:
     final = metrics.iloc[-1]
     linreg = metrics[metrics["model"].str.contains("Linear")].iloc[0]
     c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Final model", "Gradient Boosted Trees")
+    c1.metric("Final model", "GBDT (tuned)", help="Gradient Boosted Decision Trees, tuned with time-series cross-validation")
     c2.metric("R² (test, Nov–Dec)", f"{final['R2']:.2f}", f"{final['R2'] - linreg['R2']:+.2f} vs linear regression")
     c3.metric("RMSE", f"{final['RMSE']:.2f} kWh", f"{final['RMSE'] - linreg['RMSE']:+.2f} kWh vs linear regression",
               delta_color="inverse")
@@ -257,6 +257,7 @@ with tab_presc:
         s["group"] = ["Selected" if round(v, 2) == round(flex, 2) else "Other" for v in s["flex"]]
         fig = px.bar(s, x="label", y="saving_m", text_auto=".1f", color="group",
                      color_discrete_map={"Selected": GREEN, "Other": "#8a8984"},
+                     category_orders={"label": list(scen_labels.values())},   # keep 10/20/30% order when colours split traces
                      labels={"label": "", "saving_m": "Million KRW per year"})
         fig.update_traces(hovertemplate="%{x}: KRW %{y:.2f} M<extra></extra>", textposition="outside")
         show(style(fig, 330, "Annual saving by flexibility scenario", legend=False))
