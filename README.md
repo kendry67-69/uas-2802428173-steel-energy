@@ -23,7 +23,7 @@ DAEWOO Steel Co. Ltd, a small-scale steel plant in Gwangyang, South Korea, pays 
 | Prescriptive | How should the plant redistribute its flexible load across tariff bands to minimise electricity cost, and how much could it save per year? |
 
 ## Dashboard
-- **Public link:** https://YOUR-APP.streamlit.app ← *replace after deploying*
+- **Public link:** https://uas-2802428173-steel-energy-4m6xngccgdyjq3ngtgg5ey.streamlit.app
 - **Source:** `dashboard/app.py` (Streamlit + Plotly), reading the files in `data/processed/`
 - **Screenshots:** `dashboard/screenshots/`
 
