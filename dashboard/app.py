@@ -16,7 +16,6 @@ st.set_page_config(page_title="Steel Plant Energy Dashboard", page_icon="⚡", l
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "processed"   # files exported by the notebook
 BLUE, ORANGE, GREEN, GREY = "#2a78d6", "#eb6834", "#008300", "#8a8984"
-INK, INK2 = "#0b0b0b", "#52514e"
 BAND_ORDER = ["Light_Load", "Medium_Load", "Maximum_Load"]
 BAND_LABEL = {"Light_Load": "Light", "Medium_Load": "Medium", "Maximum_Load": "Maximum"}
 BAND_COLOR = {"Light": "#86b3ea", "Medium": "#3d7fd3", "Maximum": "#173f80"}   # ordinal ramp, validated
@@ -42,14 +41,14 @@ def table(df):
 
 def style(fig, height=340, title=None, legend=True):
     fig.update_layout(
-        template="plotly_white", height=height, title=dict(text=title, x=0, font=dict(size=15, color=INK)),
-        margin=dict(l=10, r=10, t=55 if title else 20, b=10), font=dict(color=INK2, size=12),
-        hoverlabel=dict(bgcolor="white", font_size=12), showlegend=legend,
+        height=height, title=dict(text=title, x=0, font=dict(size=15)),   # no fixed text colours: follows light/dark theme
+        margin=dict(l=10, r=10, t=55 if title else 20, b=10), font=dict(size=12),
+        hoverlabel=dict(font_size=12), showlegend=legend,
         legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1, title=None),
     )
-    fig.update_xaxes(showgrid=False, linecolor="#c9c8c3")
+    fig.update_xaxes(showgrid=False, linecolor="rgba(128,128,128,0.5)")
     fig.update_traces(cliponaxis=False, selector=dict(type="bar"))
-    fig.update_yaxes(gridcolor="#ecebe7", zeroline=False)
+    fig.update_yaxes(gridcolor="rgba(128,128,128,0.2)", zeroline=False)
     return fig
 
 
@@ -192,7 +191,7 @@ with tab_pred:
         mm = metrics.copy()
         mm["group"] = ["Final model" if i == mm.index[-1] else "Other models" for i in mm.index]
         fig = px.bar(mm, x="RMSE", y="model", orientation="h", text_auto=".2f",
-                     color="group", color_discrete_map={"Final model": BLUE, "Other models": "#c9c8c3"},
+                     color="group", color_discrete_map={"Final model": BLUE, "Other models": "#8a8984"},
                      labels={"model": "", "RMSE": "RMSE (kWh) — lower is better"})
         fig.update_traces(hovertemplate="%{y}<br>RMSE %{x:.2f} kWh<extra></extra>", textposition="outside")
         fig.update_yaxes(autorange="reversed")
@@ -257,7 +256,7 @@ with tab_presc:
         s["saving_m"] = s["saving"] / 1e6
         s["group"] = ["Selected" if round(v, 2) == round(flex, 2) else "Other" for v in s["flex"]]
         fig = px.bar(s, x="label", y="saving_m", text_auto=".1f", color="group",
-                     color_discrete_map={"Selected": GREEN, "Other": "#c9c8c3"},
+                     color_discrete_map={"Selected": GREEN, "Other": "#8a8984"},
                      labels={"label": "", "saving_m": "Million KRW per year"})
         fig.update_traces(hovertemplate="%{x}: KRW %{y:.2f} M<extra></extra>", textposition="outside")
         show(style(fig, 330, "Annual saving by flexibility scenario", legend=False))
